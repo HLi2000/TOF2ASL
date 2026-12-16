@@ -1,0 +1,46 @@
+seed = 2024
+device = "auto"
+ixi_count = 341
+acceleration = 8.0
+calibration = [12, 6]
+virtual_coils = 8
+# output = "artifacts"
+# weights = "model.ckpt"  # Optional external checkpoint for eval or finetune.
+
+[inputs]
+# Set ixi_dir to a folder of extracted IXI NIfTIs. Standard -MRA files are
+# selected from mixed-modality folders. Use ixi_manifest for an exact file list.
+# ixi_dir = ""
+# ixi_manifest = ""
+
+# [[inputs.finetune]]
+# id = "train-a"
+# subject = "a"
+# file = ""
+
+# [[inputs.finetune]]
+# id = "train-b"
+# subject = "b"
+# file = ""
+
+# [[inputs.eval]]
+# A .npz with control, label, affine, and a recorded mask if prospective.
+# For Siemens .dat inputs, use tof2asl import-twix to create the bundle.
+# id = "test-a"
+# subject = "c"
+# file = ""
+# mode = "retrospective"
+# acceleration = 8.0
+# mask_file = ""  # Optional retrospective .npy mask. Replace acceleration to replay it.
+
+[architecture]
+depth_pools = 4
+
+[training]
+pretrain_epochs = 50
+pretrain_batch_size = 3
+pretrain_patience = 10
+finetune_epochs = 300
+finetune_patience = 25
+lr = 0.0003
+amp = true
