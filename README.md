@@ -1,6 +1,4 @@
-# TOF-to-ASL reconstruction
-
-This repository accompanies *From 3D Time-of-Flight Angiography to Accelerated 4D Arterial Spin Labeling Angiography: A Fast Few-Shot Transfer Learning Approach*.
+# From 3D Time-of-Flight Angiography to Accelerated 4D Arterial Spin Labeling Angiography: A Fast Few-Shot Transfer Learning Approach
 
 Simulate pseudo-ASL from public IXI TOF volumes, pretrain a 3D VarNet, and fine-tune it on two acquired four-frame ASL scans. The evaluation command exports full magnitude volumes on the input grid, in acquired frame and slice order.
 
